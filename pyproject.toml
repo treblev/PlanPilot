@@ -1,0 +1,29 @@
+[project]
+name = "planpilot"
+version = "0.1.0"
+description = "Local planning data ingestion prototype."
+readme = "docs/objectives.md"
+requires-python = ">=3.11"
+dependencies = [
+  "duckdb>=1.2.0",
+  "pillow>=11.0.0",
+  "pydantic>=2.10.0",
+  "rich>=13.9.0",
+  "typer>=0.15.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+]
+
+[project.scripts]
+planpilot = "planpilot.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
